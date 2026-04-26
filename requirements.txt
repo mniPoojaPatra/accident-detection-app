@@ -1,0 +1,11 @@
+flask
+opencv-python
+tensorflow
+numpy
+pillow
+werkzeug
+requests
+keras
+gunicorn
+# add twilio if you want SMS
+# twilio

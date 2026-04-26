@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accident Prediction System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">APS</div>
+        <div>
+          <h1>Accident Prediction System</h1>
+          <p class="sub">Upload image or video — model runs locally on the server</p>
+        </div>
+      </div>
+      <div class="version">Demo</div>
+    </header>
+
+    <section class="content">
+      <div class="left">
+        <div class="card">
+          <h2>Image</h2>
+          <p class="muted">Drop or choose a single image (jpg, png).</p>
+          <div class="field">
+            <input id="imgfile" type="file" accept="image/*" />
+            <button class="btn" onclick="uploadImage()">Run</button>
+          </div>
+          <div class="file-preview" id="imgPreview"></div>
+          <div id="imgResult" class="result"></div>
+        </div>
+
+        <div class="card">
+          <h2>Video</h2>
+          <p class="muted">Short clips are best (mp4, avi, mov).</p>
+          <div class="field">
+            <input id="vidfile" type="file" accept="video/*" />
+            <button class="btn" onclick="uploadVideo()">Run</button>
+          </div>
+          <div class="file-preview" id="vidPreview"></div>
+          <div id="vidResult" class="result"></div>
+        </div>
+      </div>
+
+      <aside class="right">
+        <div class="card small">
+          <h3>Status</h3>
+          <div id="statusBox" class="status idle">Model ready</div>
+          <ul class="info">
+            <li><strong>Checked frames:</strong> <span id="framesChecked">—</span></li>
+            <li><strong>Threshold:</strong> 0.50</li>
+          </ul>
+        </div>
+
+        <div class="card small">
+          <h3>Prediction Alert</h3>
+          <div id="alertBox" class="alert hidden">
+            <p id="alertText" class="alert-text"></p>
+            <div class="alert-actions">
+              <button class="btn ghost" onclick="hideAlert()">Dismiss</button>
+              <button class="btn danger" onclick="sendAlert()">Send Alert</button>
+            </div>
+          </div>
+
+          <div id="noAlertBox" class="noalert">
+            <p class="muted">No active alerts. If an accident is predicted you will be prompted here.</p>
+          </div>
+        </div>
+
+        <div class="card small">
+          <h3>Help</h3>
+          <p class="muted">Use the debug endpoint to save annotated frames: <code>/predict-video-debug</code></p>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      <small>UI theme: grey & white — detection logic unchanged.</small>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>
+</html>
